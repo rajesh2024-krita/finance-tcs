@@ -1,2 +1,36 @@
 [nix]
 channel = "stable-25_05"
+
+[workflows]
+runButton = "Full Stack Dev"
+
+[[workflows.workflow]]
+name = "Start Backend"
+author = 47111017
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd backend/Fintcs.API && dotnet run"
+
+[[workflows.workflow]]
+name = "Start Frontend"
+author = 47111017
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm start"
+
+[[workflows.workflow]]
+name = "Full Stack Dev"
+author = 47111017
+mode = "parallel"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd backend/Fintcs.API && dotnet run"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "cd frontend && npm start"

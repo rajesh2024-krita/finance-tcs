@@ -9,63 +9,41 @@ public class Loan
     
     [Required]
     [StringLength(20)]
-    public string LoanNo { get; set; } = string.Empty; // LOAN_000001
+    public string LoanNo { get; set; } = string.Empty; // Auto-generated LOAN_000001, etc.
+    
+    public int MemberId { get; set; }
     
     public int LoanTypeId { get; set; }
     
-    public DateTime LoanDate { get; set; }
+    public int SocietyId { get; set; }
     
-    [StringLength(20)]
-    public string EDPNo { get; set; } = string.Empty;
+    public decimal Amount { get; set; }
     
-    [StringLength(200)]
-    public string Name { get; set; } = string.Empty;
+    public decimal InterestRate { get; set; }
     
-    public decimal LoanAmount { get; set; }
+    public int TenureMonths { get; set; }
     
-    public decimal PrevLoan { get; set; }
+    public decimal EMI { get; set; }
     
-    public decimal NetLoan { get; set; }
+    public DateTime StartDate { get; set; }
     
-    public int Installments { get; set; }
-    
-    public decimal InstallmentAmount { get; set; }
-    
-    public string Purpose { get; set; } = string.Empty;
-    
-    [StringLength(200)]
-    public string AuthorizedBy { get; set; } = string.Empty;
-    
-    [StringLength(20)]
-    public string PaymentMode { get; set; } = string.Empty; // Cash, Cheque, Opening
-    
-    public int? BankId { get; set; }
+    public DateTime? EndDate { get; set; }
     
     [StringLength(50)]
-    public string ChequeNo { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty; // Active, Closed, Defaulted
     
-    public DateTime? ChequeDate { get; set; }
+    public decimal OutstandingAmount { get; set; }
     
-    public decimal Share { get; set; }
+    [StringLength(500)]
+    public string Purpose { get; set; } = string.Empty;
     
-    public decimal CD { get; set; }
-    
-    public decimal LastSalary { get; set; }
-    
-    public decimal MWF { get; set; }
-    
-    public decimal PayAmount { get; set; }
-    
-    public string GivenJson { get; set; } = string.Empty; // JSON array of {MemNo, Name}
-    
-    public string TakenJson { get; set; } = string.Empty; // JSON array of {MemNo, Name}
-    
-    public int SocietyId { get; set; }
+    [StringLength(500)]
+    public string Remarks { get; set; } = string.Empty;
     
     public DateTime CreatedAt { get; set; }
     
     // Navigation properties
+    public Member Member { get; set; } = null!;
     public LoanType LoanType { get; set; } = null!;
-    public Bank? Bank { get; set; }
     public Society Society { get; set; } = null!;
 }
